@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.shafthq</groupId>
     <artifactId>testng-archetype</artifactId>
-    <version>10.1.20260331</version>
+    <version>10.4.20261213</version>
     <packaging>maven-archetype</packaging>
     <name>${project.groupId}:${project.artifactId}</name>
     <description>SHAFT_Engine: TestNG Archetype</description>
@@ -29,8 +29,8 @@
         <url>https://github.com/ShaftHQ/testng-archetype</url>
     </scm>
     <properties>
-        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
-        <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
         <maven-archetype-packaging.version>3.4.1</maven-archetype-packaging.version>
         <nexus-staging-maven-plugin.version>1.6.13</nexus-staging-maven-plugin.version>
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
@@ -52,7 +52,7 @@
             <plugin>
                 <groupId>org.sonatype.central</groupId>
                 <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>0.10.0</version>
+                <version>0.12.0</version>
                 <extensions>true</extensions>
                 <configuration>
                     <publishingServerId>central</publishingServerId>
