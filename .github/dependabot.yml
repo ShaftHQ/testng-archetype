@@ -66,4 +66,3 @@ updates:
         patterns:
           - "*"
         group-by: dependency-name
-    target-branch: main
