@@ -17,15 +17,15 @@ jobs:
     - name: Checkout Code
       uses: actions/checkout@v7
 
-    - name: Set up JDK 21
+    - name: Set up JDK 25
       uses: actions/setup-java@v6.3.0
       with:
-        java-version: '21'
+        java-version: '25'
         distribution: 'zulu'
 
     - name: Download Docker Compose
       run: |
-        curl -o selenium4.yml https://raw.githubusercontent.com/ShaftHQ/SHAFT_ENGINE/main/src/main/resources/docker-compose/selenium4.yml
+        curl -fsSL -o selenium4.yml https://raw.githubusercontent.com/AutomatestHQ/shaft/main/shaft-engine/src/main/resources/docker-compose/selenium4.yml
         
     - name: Start Selenium Grid
       run: |
@@ -56,5 +56,5 @@ jobs:
     - name: Cleanup
       if: always()
       run: |
-        docker compose down -v || true
+        docker compose -f selenium4.yml down -v || true
         docker system prune -f || true

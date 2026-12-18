@@ -29,9 +29,39 @@ jobs:
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           gpg-passphrase: ${{ secrets.GPG_PASSPHRASE }}
       - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
+        uses: stCarolas/setup-maven@v5.1
         with:
-          maven-version: 3.9.5
+          maven-version: 3.10.3
       - name: Run Integration Tests
         continue-on-error: false
-        run: mvn clean install "-DskipTests" "-Dgpg.skip"
+        run: mvn -B clean install "-DskipTests" "-Dgpg.skip"
+      - name: Verify Generated Project TestNG Execution
+        continue-on-error: false
+        run: |
+          ARCHETYPE_VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
+          SMOKE_DIR="${RUNNER_TEMP:-/tmp}/archetype-smoke-$$"
+          rm -rf "$SMOKE_DIR" && mkdir -p "$SMOKE_DIR"
+          trap 'rm -rf "$SMOKE_DIR"' EXIT
+          (cd "$SMOKE_DIR" && mvn -B archetype:generate \
+            -DarchetypeCatalog=local \
+            -DarchetypeGroupId=io.github.shafthq \
+            -DarchetypeArtifactId=testng-archetype \
+            -DarchetypeVersion="$ARCHETYPE_VERSION" \
+            -DinteractiveMode=false \
+            -DgroupId=com.example \
+            -DartifactId=smoke-test \
+            -Dversion=0.0.1)
+          cat <<'EOF' > "$SMOKE_DIR/smoke-test/src/test/java/testPackage/ArchetypeSmokeTest.java"
+          package testPackage;
+
+          import com.shaft.validation.Validations;
+          import org.testng.annotations.Test;
+
+          public class ArchetypeSmokeTest {
+              @Test
+              public void verifiesTestngExecution() {
+                  Validations.assertThat().object("ok").isEqualTo("ok").perform();
+              }
+          }
+          EOF
+          mvn -B -f "$SMOKE_DIR/smoke-test/pom.xml" test -Dtest=ArchetypeSmokeTest -DfailIfNoTests=true -DtestFailureIgnore=false -Dtelemetry.enabled=false

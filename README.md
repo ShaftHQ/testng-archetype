@@ -16,6 +16,8 @@ The synchronization workflow runs on every push to the main branch when POM file
 
 ## Usage
 
+Prerequisites: **Java 25** and **Maven 3.9+**.
+
 To Generate a project just follow these simple steps:
 
 1. [Download the latest version of mvn](https://maven.apache.org/download.cgi)

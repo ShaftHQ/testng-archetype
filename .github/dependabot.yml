@@ -1,27 +1,69 @@
 version: 2
 updates:
 
-  # Maintain dependencies for GitHub Actions
+  # Maintain dependencies for GitHub Actions. Weekly consolidated minor/patch PRs.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "sunday"
       time: "00:00"
       timezone: "Africa/Cairo"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    groups:
+      github-actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
-  # Maintain dependencies for maven
+  # Maintain dependencies for maven across root, archetype template, and test reference.
   - package-ecosystem: "maven"
     directories:
       - "/"
       - "src/test/resources/projects/should-generate-project/reference/"
       - "src/main/resources/archetype-resources/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "sunday"
       time: "00:00"
       timezone: "Africa/Cairo"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
     groups:
-       dev-dependencies:
-          applies-to: version-updates
-          patterns:
-            - "*"
+      maven-plugins:
+        patterns:
+          - "org.apache.maven.plugins:*"
+          - "org.codehaus.mojo:*"
+          - "org.apache.maven.archetype:*"
+          - "org.sonatype.central:*"
+      maven-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      aligned-maven-dependencies:
+        group-by: dependency-name
+      maven-plugins-security:
+        applies-to: security-updates
+        patterns:
+          - "org.apache.maven.plugins:*"
+          - "org.codehaus.mojo:*"
+          - "org.apache.maven.archetype:*"
+          - "org.sonatype.central:*"
+      aligned-maven-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        group-by: dependency-name
     target-branch: main
